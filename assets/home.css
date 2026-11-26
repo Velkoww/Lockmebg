@@ -1,0 +1,108 @@
+/* Lock Me — начална страница.
+   Идея: стикерът „Заключихте се?“ от вратите — въпросът и телефонът са най-голямото нещо на екрана.
+   Цветове от марката: черно, кехлибар, оранжево; светлата тема е същото на дневна светлина. */
+.lk{--bg:#fafafa;--surf:#fff;--line:#e4e4e7;--ink:#09090b;--muted:#52525b;--amb:#f59e0b;--amb-ink:#b45309;--glow:rgba(245,158,11,.16)}
+html.dark .lk{--bg:#09090b;--surf:#141416;--line:#27272a;--ink:#fafafa;--muted:#a1a1aa;--amb:#f59e0b;--amb-ink:#fbbf24;--glow:rgba(245,158,11,.14)}
+.lk{background:var(--bg);color:var(--ink)}
+.lk *{min-width:0}
+.lk-wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.lk h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.lk h3{font-size:19px;line-height:1.3;font-weight:800}
+.lk .ic{width:1em;height:1em;fill:currentColor;flex:none}
+.lk a:focus-visible,.lk summary:focus-visible{outline:3px solid var(--amb);outline-offset:3px;border-radius:12px}
+.lk-band{padding:clamp(52px,7vw,96px) 0}
+
+/* hero */
+.lk-hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,64px);background:radial-gradient(60% 60% at 15% 0%,var(--glow),transparent 70%)}
+.lk-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lk-live{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;color:var(--muted)}
+.lk-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:lk-pulse 2s infinite}
+@keyframes lk-pulse{70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+@media (prefers-reduced-motion:reduce){.lk-dot{animation:none}}
+.lk-ask{margin:22px 0 6px;font-size:clamp(46px,7.4vw,92px);line-height:.95;font-weight:900;letter-spacing:-.035em;color:var(--amb-ink)}
+.lk-hero h1{font-size:clamp(22px,2.4vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.01em;max-width:22em}
+.lk-hero h1 span{display:block;color:var(--muted);font-weight:700}
+.lk-lead{margin-top:14px;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--muted);max-width:32em}
+.lk-lead strong{color:var(--ink)}
+.lk-call{display:flex;align-items:center;gap:18px;margin-top:26px;padding:16px 26px;border-radius:20px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#09090b;text-decoration:none;box-shadow:0 18px 40px -16px rgba(249,115,22,.6);max-width:460px}
+.lk-call .ic{font-size:30px}
+.lk-call span{display:grid;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.lk-call small{font-size:15px;font-weight:800;letter-spacing:0;opacity:.8}
+.lk-call:hover{filter:brightness(1.06)}
+.lk-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lk-quick a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--surf)}
+.lk-quick a .ic{color:var(--amb)}
+.lk-quick a:hover{border-color:var(--amb)}
+.lk-photo{position:relative;display:block;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.lk-photo img{width:100%;height:100%;object-fit:cover}
+.lk-tag{position:absolute;left:16px;bottom:16px;padding:10px 16px;border-radius:12px;background:#f59e0b;color:#09090b;font-weight:900;transform:rotate(-3deg)}
+.lk-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:20px;background:var(--surf)}
+.lk-facts li{display:grid;gap:4px;padding:20px 24px}
+.lk-facts li+li{border-left:1px solid var(--line)}
+.lk-facts b{font-size:18px;font-weight:900;color:var(--amb-ink)}
+.lk-facts span{font-size:15px;color:var(--muted)}
+
+/* cases */
+.lk-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.lk-case,.lk-panel{display:grid;align-content:start;gap:10px;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--surf);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.lk-case:hover,.lk-panel:hover{border-color:var(--amb)}
+.lk-case p,.lk-panel p{color:var(--muted);font-size:16px;line-height:1.55}
+.lk-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--glow);color:var(--amb);font-size:22px}
+.lk-more{margin-top:4px;font-weight:800;color:var(--amb-ink)}
+
+/* steps */
+.lk-steps-band{background:var(--surf);border-block:1px solid var(--line)}
+.lk-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 0;padding:0;list-style:none;counter-reset:s}
+.lk-steps li{position:relative;counter-increment:s;padding-top:64px}
+.lk-steps li::before{content:counter(s);position:absolute;top:0;left:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f59e0b;color:#09090b;font-weight:900;font-size:20px}
+.lk-steps li::after{content:"";position:absolute;top:24px;left:60px;right:-12px;height:2px;background:repeating-linear-gradient(90deg,var(--amb) 0 8px,transparent 8px 16px)}
+.lk-steps li:last-child::after{display:none}
+.lk-steps p{margin-top:6px;color:var(--muted)}
+
+/* reviews, gallery */
+.lk-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.lk-head-links{display:flex;flex-wrap:wrap;gap:8px}
+.lk-head-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:800;color:var(--ink);text-decoration:none}
+.lk-head-links a:hover{border-color:var(--amb)}
+.lk #latest-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:0}
+.lk #latest-reviews p{font-style:normal}
+.lk-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lk-gallery a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4}
+.lk-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.lk-gallery a:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.lk-gallery img{transition:none}}
+.lk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* faq */
+.lk-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px 56px}
+.lk-faq details{border-bottom:1px solid var(--line)}
+.lk-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;cursor:pointer;font-weight:800;font-size:18px;list-style:none}
+.lk-faq summary::-webkit-details-marker{display:none}
+.lk-faq summary .ic{color:var(--amb);transition:transform .2s}
+.lk-faq details[open] summary .ic{transform:rotate(180deg)}
+.lk-faq details p{padding:0 0 20px;color:var(--muted);max-width:42em}
+
+/* last call */
+.lk-last{padding-bottom:clamp(52px,7vw,96px)}
+.lk-final{display:grid;justify-items:center;text-align:center;padding:clamp(32px,5vw,64px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(70% 90% at 50% 0%,var(--glow),transparent 70%),var(--surf)}
+.lk-final .lk-ask{margin:0}
+.lk-final>p:not(.lk-ask){margin-top:10px;color:var(--muted);font-size:18px}
+.lk-final .lk-call{margin-left:auto;margin-right:auto}
+
+/* shared fixes (контраст и зелено WhatsApp) */
+html.dark .text-zinc-500{color:#a1a1aa}
+.bg-emerald-600{background-color:#047857!important}
+
+@media (max-width:900px){
+  .lk-hero-grid,.lk-faq,.lk-pair{grid-template-columns:minmax(0,1fr)}
+  .lk-photo{aspect-ratio:4/3;max-height:420px}
+  .lk-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .lk-cases,.lk-steps{grid-template-columns:minmax(0,1fr)}
+  .lk-steps li::after{display:none}
+  .lk-facts{grid-template-columns:minmax(0,1fr)}
+  .lk-facts li+li{border-left:0;border-top:1px solid var(--line)}
+  .lk-call{max-width:none;justify-content:center}
+  .lk-live{font-size:14px}
+}
