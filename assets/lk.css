@@ -106,3 +106,38 @@ html.dark .text-zinc-500{color:#a1a1aa}
   .lk-call{max-width:none;justify-content:center}
   .lk-live{font-size:14px}
 }
+
+/* ===== Вътрешни страници (същият стил като началната) ===== */
+.lk-inner > section:first-of-type{padding-top:clamp(28px,5vw,64px)}
+.lk-inner span.block.uppercase{display:none}
+.lk-inner .uppercase{text-transform:none;letter-spacing:0}
+.lk-inner > section:first-of-type > .text-center,
+.lk-inner > section:first-of-type > div > .text-center,
+.lk-inner > section:first-of-type.text-center{text-align:left}
+.lk-inner > section:first-of-type .text-center.mx-auto,
+.lk-inner > section:first-of-type > .text-center > p.mx-auto{margin-left:0}
+.lk-inner > section:first-of-type .justify-center{justify-content:flex-start}
+.lk-inner > section:first-of-type .items-center.justify-center.mx-auto{margin-left:0}
+.lk-inner h1{font-size:clamp(34px,5vw,60px)!important;line-height:1.02!important;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
+.lk-inner h1 .bg-clip-text{background:none!important;-webkit-text-fill-color:currentColor;color:var(--amb-ink)}
+.lk-inner h2:not(.text-xl){font-size:clamp(24px,3vw,36px)!important;letter-spacing:-.02em;text-wrap:balance}
+.lk-inner > section > .text-center{text-align:left}
+.lk-inner > section > .text-center > .mx-auto,.lk-inner > section > .text-center.mx-auto{margin-left:0}
+.lk-inner a.text-xs,.lk-inner button.text-xs{min-height:44px;font-size:14px}
+.lk-inner details > summary{min-height:56px}
+html:not(.dark) .lk-inner:not([data-page=prices]) .text-amber-400,
+html:not(.dark) .lk-inner:not([data-page=prices]) .text-amber-500{color:#b45309}
+@media (prefers-reduced-motion:reduce){.lk-inner .animate-ping,.lk-inner .animate-pulse-glow,.lk-inner .animate-pulse{animation:none!important}}
+.lk-inner .lk-last{padding-top:clamp(40px,6vw,80px)}
+
+/* ===== Хедър и футър на всички страници: бутони поне 44px ===== */
+#lang-btn,#theme-btn,#mobile-menu-btn{min-height:44px;min-width:44px}
+header a[href*="maps.app.goo.gl"]{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+[data-copy-phone]{min-height:44px;padding-inline:12px}
+footer a,footer button{display:inline-flex;align-items:center;min-height:44px}
+#cookie-banner button{min-height:44px}
+#mobile-menu a{min-height:48px;display:flex;align-items:center}
+.lk-inner[data-page=contact] a.flex{flex-wrap:wrap;row-gap:12px}
+html:not(.dark) footer .text-zinc-500{color:#52525b}
+html:not(.dark) .text-emerald-500,html:not(.dark) .text-emerald-400{color:#047857}
+footer a:has(> svg:only-child){min-width:44px;justify-content:center}
